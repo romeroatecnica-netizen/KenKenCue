@@ -1,3 +1,4 @@
+import { AMAZON_ES_SEARCH_PATHS, buildAmazonEsAffiliateUrl } from '../config/affiliate';
 import type { TranslationBundle } from './types';
 
 export const en: TranslationBundle = {
@@ -151,35 +152,39 @@ export const en: TranslationBundle = {
   affiliate: {
     title: 'Recommended Math Puzzles, Classroom Kits & Desk Tools',
     subtitle: 'Curated analog workbooks, timers, and writing instruments for focused offline practice.',
-    disclosure: 'Partner links (sponsored · nofollow)',
+    disclosure: 'Amazon.es Affiliate Links (sponsored · nofollow)',
+    legalDisclosure:
+      'Affiliate disclosure: As an Amazon Associate (amazon.es, ID bastelar-21), KenKenCue earns from qualifying purchases at no extra cost to you.',
+    contextualNote: 'Prefer solving on paper in class or offline?',
+    contextualCta: 'Browse KenKen & Calcudoku books on Amazon.es',
     items: [
       {
         title: 'KenKen & Calcudoku Logic Puzzle Workbooks',
         category: 'Books & Print',
         description: 'Graded 4×4 to 9×9 paperback collections for daily adult brain training and math clubs.',
-        ctaLabel: 'Browse Workbooks',
-        href: 'https://www.amazon.com/s?k=kenken+calcudoku+puzzle+book',
+        ctaLabel: 'View on Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.books),
       },
       {
         title: 'Classroom Number Logic Board Games',
         category: 'Education',
         description: 'Tactile arithmetic tiles and dry-erase logic sets built for elementary and middle-school math.',
-        ctaLabel: 'Explore Kits',
-        href: 'https://www.amazon.com/s?k=math+logic+grid+puzzle+classroom+game',
+        ctaLabel: 'View on Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.classroom),
       },
       {
         title: 'Precision Mechanical Pencils (0.5mm)',
         category: 'Stationery',
         description: 'Balanced metal-grip drafting pencils with fine erasers for clean candidate notes on paper.',
-        ctaLabel: 'View Pencils',
-        href: 'https://www.amazon.com/s?k=0.5mm+mechanical+pencil+drafting',
+        ctaLabel: 'View on Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.pencils),
       },
       {
         title: 'Silent Desktop Puzzle & Study Timer',
         category: 'Timing',
         description: 'High-contrast LCD countdown and count-up clock for timed Calcudoku sprints and classrooms.',
-        ctaLabel: 'See Timers',
-        href: 'https://www.amazon.com/s?k=silent+digital+study+timer+desk',
+        ctaLabel: 'View on Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.timer),
       },
     ],
   },

@@ -1,3 +1,4 @@
+import { AMAZON_ES_SEARCH_PATHS, buildAmazonEsAffiliateUrl } from '../config/affiliate';
 import type { TranslationBundle } from './types';
 
 export const es: TranslationBundle = {
@@ -151,35 +152,39 @@ export const es: TranslationBundle = {
   affiliate: {
     title: 'Cuadernos, Juegos Educativos y Material Recomendado',
     subtitle: 'Selección práctica de libros de Calcudoku, kits para aula, portaminas y cronómetros.',
-    disclosure: 'Enlaces de afiliado (sponsored · nofollow)',
+    disclosure: 'Enlaces de afiliado de Amazon.es (sponsored · nofollow)',
+    legalDisclosure:
+      'Aviso legal de afiliación: En calidad de Afiliado de Amazon España (amazon.es, tag bastelar-21), KenKenCue obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti.',
+    contextualNote: '¿Prefieres resolver en papel en clase o sin pantalla?',
+    contextualCta: 'Ver libros de KenKen y Calcudoku en Amazon.es',
     items: [
       {
         title: 'Libros de Puzles KenKen y Calcudoku',
         category: 'Libros y papel',
         description: 'Colecciones graduales de 4×4 a 9×9 ideales para gimnasia mental diaria y talleres.',
-        ctaLabel: 'Ver libros',
-        href: 'https://www.amazon.es/s?k=kenken+calcudoku+libro+puzles',
+        ctaLabel: 'Ver en Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.books),
       },
       {
         title: 'Juegos de Lógica Numérica para Aula',
         category: 'Educación',
         description: 'Material manipulativo y tableros reutilizables para reforzar las cuatro operaciones en clase.',
-        ctaLabel: 'Ver kits',
-        href: 'https://www.amazon.es/s?k=juego+logica+matematica+aula',
+        ctaLabel: 'Ver en Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.classroom),
       },
       {
         title: 'Portaminas de Precisión (0,5 mm)',
         category: 'Papelería',
         description: 'Portaminas equilibrados con goma fina para anotar candidatos con claridad en papel.',
-        ctaLabel: 'Ver portaminas',
-        href: 'https://www.amazon.es/s?k=portaminas+0.5+precision',
+        ctaLabel: 'Ver en Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.pencils),
       },
       {
         title: 'Cronómetro Silencioso de Sobremesa',
         category: 'Medición',
         description: 'Temporizador LCD de alto contraste sin ruido para sprints de Calcudoku y exámenes.',
-        ctaLabel: 'Ver cronómetros',
-        href: 'https://www.amazon.es/s?k=temporizador+digital+silencioso+estudio',
+        ctaLabel: 'Ver en Amazon.es',
+        href: buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.timer),
       },
     ],
   },

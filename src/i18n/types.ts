@@ -130,6 +130,9 @@ export interface TranslationBundle {
     title: string;
     subtitle: string;
     disclosure: string;
+    legalDisclosure: string;
+    contextualNote: string;
+    contextualCta: string;
     items: GearItem[];
   };
   editorial: {

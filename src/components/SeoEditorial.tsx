@@ -1,5 +1,6 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
+import { AMAZON_ES_SEARCH_PATHS, buildAmazonEsAffiliateUrl } from '../config/affiliate';
 import type { TranslationBundle } from '../i18n';
 
 interface SeoEditorialProps {
@@ -8,6 +9,7 @@ interface SeoEditorialProps {
 
 export function SeoEditorial({ t }: SeoEditorialProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const contextualBooksUrl = buildAmazonEsAffiliateUrl(AMAZON_ES_SEARCH_PATHS.books);
 
   return (
     <article className="no-print space-y-8">
@@ -59,12 +61,25 @@ export function SeoEditorial({ t }: SeoEditorialProps) {
 
       {/* Educational Value & WhatsApp Duel Mechanics */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-2.5">
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-3">
           <h2 className="font-display text-lg font-bold text-[#0F172A]">
             {t.editorial.educationTitle}
           </h2>
           <p className="text-sm leading-relaxed text-[#475569]">
             {t.editorial.educationBody}
+          </p>
+          <p className="border-t border-[#E2E8F0] pt-3 text-xs text-[#475569]">
+            <span>{t.affiliate.contextualNote} </span>
+            <a
+              href={contextualBooksUrl}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className="inline-flex items-center gap-1 font-semibold text-[#1E40AF] hover:underline"
+            >
+              <span>{t.affiliate.contextualCta}</span>
+              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            </a>
+            <span className="text-[#64748B]"> · {t.affiliate.disclosure}</span>
           </p>
         </div>
         <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-2.5">
